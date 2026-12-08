@@ -58,7 +58,10 @@ const WAYS = [
 ];
 // ---- The programs that send people here: page.../support/?app=<key> ----
 // Each program belongs to one of the two lists; a list page sends people here as ?group=<list>.
-const APPS = { tuchka: { name: "Tuchka", group: "apps" } };
+const APPS = {
+  tuchka: { name: "Tuchka", group: "apps" },
+  "easy-route-planner": { name: "Easy Route Planner", group: "seafarers" },
+};
 const GROUPS = ["apps", "seafarers"];
 
 const key = new URLSearchParams(location.search).get("app") || "";

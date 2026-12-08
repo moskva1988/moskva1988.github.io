@@ -21,12 +21,16 @@
   .app b { display:block; font-size:17px; }
   .app span { color:var(--soft); font-size:14px; }
   .empty { color:var(--soft); background:var(--card); border:1px dashed var(--line); border-radius:14px; padding:18px 16px; }
+  .crumbs { font-size:14px; color:var(--soft); margin:0 0 10px; }
+  .crumbs a { display:inline-block; padding:6px 0; }
+  .crumbs .sep { margin:0 6px; }
   footer { margin-top:24px; font-size:14px; display:flex; flex-wrap:wrap; gap:8px 18px; }
   a { color:var(--blue-dark); }
 </style>
 </head>
 <body>
 <main>
+  <nav class="crumbs" aria-label="You are here"><a href="../">Free programs</a><span class="sep">›</span><span aria-current="page">For everyone</span></nav>
   <h1>For everyone</h1>
   <p class="lead">Everyday tools for a Windows computer. Free for private persons, nothing to install.</p>
   <a class="app" href="../tuchka-app/">

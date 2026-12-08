@@ -20,15 +20,24 @@
   .app img { width:48px; height:48px; flex:none; }
   .app b { display:block; font-size:17px; }
   .app span { color:var(--soft); font-size:14px; }
+  .soon { display:inline-block; vertical-align:2px; margin-left:6px; padding:1px 8px; border-radius:999px;
+          border:1px solid var(--line); color:var(--blue-dark); font-size:12px; font-weight:600; font-style:normal; }
   .empty { color:var(--soft); background:var(--card); border:1px dashed var(--line); border-radius:14px; padding:18px 16px; }
+  .crumbs { font-size:14px; color:var(--soft); margin:0 0 10px; }
+  .crumbs a { display:inline-block; padding:6px 0; }
+  .crumbs .sep { margin:0 6px; }
   footer { margin-top:24px; font-size:14px; display:flex; flex-wrap:wrap; gap:8px 18px; }
   a { color:var(--blue-dark); }
 </style>
 </head>
 <body>
 <main>
+  <nav class="crumbs" aria-label="You are here"><a href="../">Free programs</a><span class="sep">›</span><span aria-current="page">For seafarers</span></nav>
   <h1>For seafarers</h1>
   <p class="lead">Tools for work on board and ashore. Free for private persons, nothing to install.</p>
+  <div class="app">
+    <div><b>Easy Route Planner <em class="soon">Coming soon</em></b><span>Port-to-port distances, ETA, bunker calculation and port information. For Windows and macOS.</span></div>
+  </div>
   <p class="empty">The first programs are on the way. Meanwhile, the everyday tools are useful on board too.</p>
   <footer><a href="https://t.me/FreeAppsSeafarers">Telegram channel</a><a href="../support/?group=seafarers">Support the author</a><a href="../apps/">Programs for everyone</a><a href="../license/">License</a></footer>
 </main>

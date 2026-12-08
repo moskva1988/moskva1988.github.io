@@ -41,6 +41,8 @@
 // ---- The programs: where each is given out and where its news are. Run tools/publish_support.sh after a change ----
 const APPS = {
   tuchka: { name: "Tuchka", releases: "moskva1988/tuchka-app", page: "../tuchka-app/", channel: "https://t.me/handyfreeapps" },
+  // not released yet: its releases repository is still to be made (the name may change)
+  "easy-route-planner": { name: "Easy Route Planner", releases: "moskva1988/easy-route-planner", page: "../seafarers/", channel: "https://t.me/FreeAppsSeafarers" },
 };
 const q = new URLSearchParams(location.search);
 const key = q.get("app") || "";
@@ -65,7 +67,7 @@ if (!app) {
   document.getElementById("page").href = app.page;
   get.href = app.page;
   fetch("https://api.github.com/repos/" + app.releases + "/releases/latest")
-    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(d => {
       const latest = String(d.tag_name || "").replace(/^v/, "");
       if (!/^\d+(\.\d+){1,3}$/.test(latest)) throw 0;
@@ -78,7 +80,13 @@ if (!app) {
         get.hidden = false; get.textContent = "Get version " + latest;
       }
     })
-    .catch(() => {
+    .catch(why => {
+      if (why === 404) {                                    // no release published yet (or no releases repository yet)
+        state.textContent = "No version has been published yet";
+        detail.textContent = (mine ? "You have " + mine + ". " : "") + "News about the first version will be in the Telegram channel.";
+        get.hidden = false; get.textContent = "Open the Telegram channel"; get.href = app.channel;
+        return;
+      }
       state.textContent = "Could not look up the latest version";
       detail.textContent = mine ? "You have " + mine + ". Compare it with the one on the page of the program." : "";
       get.hidden = false; get.textContent = "Open the page of the program";
