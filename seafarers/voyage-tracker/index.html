@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- A NEW PLUGIN VERSION: change the version number and the install link in the block marked
+     "UPDATE HERE" (the first lines of <body>), then overwrite the two install guides next to this
+     page: Voyage-Tracker-Install-EN.pdf and Voyage-Tracker-Install-RU.pdf. Nothing else changes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyage Tracker — a free Windy.com plugin for seafarers</title>
+<meta name="description" content="A free Windy.com plugin for deck officers: the passage plan from the ECDIS, the ship and the weather along the route on the Windy map.">
+<style>
+  :root { --bg:#f4f7fb; --card:#ffffff; --text:#1f2937; --soft:#6b7280; --line:#d5dbe5; --blue:#3b82f6; --blue-dark:#2563eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e5e7eb; --soft:#9ca3af; --line:#334155; --blue:#3b82f6; --blue-dark:#60a5fa; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 592px; margin: 0 auto; padding: 16px 16px 48px; }
+  .crumbs { font-size:14px; color:var(--soft); margin:0 0 16px; }
+  .crumbs a { display:inline-block; padding:6px 0; }
+  .crumbs .sep { margin:0 6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px 24px; text-align:center; }
+  .icon { display:block; width:88px; height:88px; margin:0 auto; }
+  h1 { font-size:28px; margin:8px 0 4px; }
+  .lead { color:var(--soft); margin:0 0 10px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; margin:0 0 16px; padding:3px 12px 3px 9px; border-radius:999px;
+           border:1px solid var(--line); color:var(--blue-dark); font-size:13px; font-weight:600; }
+  .badge svg { width:16px; height:16px; flex:none; }
+  .hero { margin:20px 0 0; }
+  .hero a { display:block; }
+  .hero img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; }
+  .hero figcaption { text-align:center; }
+  @media (min-width: 1000px) { .hero { width:960px; margin-left:-200px; } }
+  .ver { font-size:14px; color:var(--soft); margin:0 0 8px; }
+  .label { font-size:14px; font-weight:600; margin:0 0 6px; }
+  .link { display:block; overflow-wrap:anywhere; text-align:left; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
+          padding:10px 12px; margin:0; border:1px solid var(--line); border-radius:10px; background:var(--bg);
+          -webkit-user-select:all; user-select:all; }
+  .copy { display:block; width:100%; margin:8px 0 0; font:inherit; font-weight:600; cursor:pointer;
+          color:var(--blue-dark); background:none; border:1px solid var(--line); border-radius:10px; padding:8px 14px; }
+  .copy:hover { border-color:var(--blue); }
+  .copy[hidden] { display:none; }
+  .button { display:block; background:var(--blue); color:#fff; text-decoration:none; font-weight:600;
+            font-size:17px; padding:12px 16px; border-radius:12px; margin:20px 0 0; }
+  .button:hover { filter:brightness(1.08); }
+  .button.second { background:none; color:var(--blue-dark); border:1px solid var(--line); margin-top:10px; }
+  .button.second:hover { border-color:var(--blue); filter:none; }
+  .small { color:var(--soft); font-size:13px; margin:10px 0 0; }
+  h2 { font-size:16px; margin:28px 0 8px; }
+  p { margin:0 0 10px; }
+  ol, ul { margin:0; padding-left:22px; }
+  li { margin:4px 0; }
+  ol > li { margin:8px 0; }
+  figure { margin:18px 0 0; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border:1px solid var(--line); border-radius:10px; }
+  figcaption { color:var(--soft); font-size:13px; margin:6px 0 0; text-align:center; }
+  .why { display:block; margin-top:12px; padding:8px 12px; border-radius:10px; background:var(--card);
+         border:1px solid var(--line); font-size:14px; color:var(--soft); }
+  .note { color:var(--soft); background:var(--card); border:1px dashed var(--line); border-radius:14px;
+          padding:14px 16px; margin:28px 0 0; font-size:14px; }
+  .note p:last-child { margin:0; }
+  code { overflow-wrap:anywhere; }
+  a { color:var(--blue-dark); }
+  footer { margin-top:24px; font-size:14px; display:flex; flex-wrap:wrap; gap:8px 18px; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="You are here"><a href="../../">Free programs</a><span class="sep">›</span><a href="../">For seafarers</a><span class="sep">›</span><span aria-current="page">Voyage Tracker</span></nav>
+
+  <div class="card">
+    <img class="icon" src="icon.svg" width="88" height="88" alt="">
+    <h1>Voyage Tracker</h1>
+    <p class="lead">A free Windy.com plugin for deck officers: your passage plan, your ship and the weather along the route on one map.</p>
+    <span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 5.5h8a2 2 0 1 0-2-2"/><path d="M1.5 8.5h11a2 2 0 1 1-2 2"/><path d="M1.5 11.5h5"/></svg>Plugin for Windy.com</span>
+<!-- ======================= UPDATE HERE ======================================================
+     The plugin version and its install link. These two lines are the only place on this page
+     where they are written; the Copy button takes the link from here.
+     ========================================================================================== -->
+    <p class="ver">Version <span id="version">0.1.0</span> · for windy.com in a desktop browser · interface in English</p>
+    <code class="link" id="install-link">https://windy-plugins.com/18311901/windy-plugin-voyage-tracker/0.1.0/plugin.min.js</code>
+<!-- ======================= end of UPDATE HERE =============================================== -->
+    <button class="copy" id="copy" type="button" hidden>Copy the install link</button>
+    <a class="button" href="Voyage-Tracker-Install-EN.pdf">Install guide (PDF, English)</a>
+    <a class="button second" href="Voyage-Tracker-Install-RU.pdf">Install guide (PDF, Russian)</a>
+    <p class="small">Free and open source · <a href="https://github.com/moskva1988/windy-plugin-voyage-tracker/blob/main/LICENSE">MIT license</a> · installing needs a free Windy account</p>
+  </div>
+
+  <figure class="hero">
+    <a href="windy-b.jpg"><img src="windy-b-960.jpg" srcset="windy-b-960.jpg 960w, windy-b.jpg 1848w"
+         sizes="(min-width: 1000px) 960px, calc(100vw - 32px)" width="960" height="518"
+         alt="Voyage Tracker running in Windy: a route from the west coast of India round Sri Lanka to Singapore with the ship on it, and the voyage panel on the right"></a>
+    <figcaption>Voyage Tracker in Windy: the route and the ship on the map, the voyage panel on the right. Some details are hidden.<br>Map and forecast © Windy.com</figcaption>
+  </figure>
+
+  <h2>What it does</h2>
+  <p>Load the passage plan from the ECDIS, set ETD and speed, and see where the ship will be and what weather she will meet as you move the Windy forecast timeline. Update the voyage with noon reports, plan a weather deviation with both ships side by side, and export the route back to the ECDIS and a deviation report as PDF.</p>
+  <ul>
+    <li>Loads a route from ECDIS and planning programs: RTZ / RTZP, GPX, KML / KMZ, CSV, Excel, NMEA, or any text with coordinates.</li>
+    <li>ETD, speed for each leg, port stays; times in UTC or ship's time.</li>
+    <li>The ship icon moves along the route together with Windy's forecast timeline.</li>
+    <li>Weather along the route as a table: wind, gusts, waves, swell.</li>
+    <li>Noon position reports, with the ETA recalculated.</li>
+    <li>Weather deviation: an alternative route, two ships on the map (as planned and deviated), wind and waves compared, extra miles and delay.</li>
+    <li>Export of the route back to the ECDIS: RTZ, GPX, CSV.</li>
+    <li>A deviation report for the company as a PDF: calculations, map, weather pictures step by step.</li>
+  </ul>
+
+  <figure>
+    <img src="panel.png" width="380" height="455" alt="The Voyage Tracker panel: ship's position, course, speed, distance to go and ETA, the time buttons, and the About tab">
+    <figcaption>The plugin panel: where the ship is at the chosen time, and the ETA.</figcaption>
+  </figure>
+  <figure>
+    <img src="weather.png" width="460" height="375" alt="Weather tab: a table with time, position, course, wind, gusts, waves and swell along the route">
+    <figcaption>Weather along the route: wind, gusts, waves and swell at the ship's position.</figcaption>
+  </figure>
+  <figure>
+    <img src="report.png" width="560" height="301" alt="Two weather pictures from a sample deviation report: wind and wave height, the planned track with ship P and the deviation with ship D">
+    <figcaption>From a sample deviation report: wind and waves, ship P on the planned track, ship D on the deviation. Synthetic weather, not a forecast.</figcaption>
+  </figure>
+
+  <h2>How to install</h2>
+  <ol>
+    <li><b>Sign in</b> at <b>windy.com</b>. A free Windy account is enough.</li>
+    <li>Open <b>Menu</b> → <b>Install Windy Plugin</b> (or go to <b>windy.com/plugins</b>).</li>
+    <li>Click <b>Load plugin directly from URL</b>.</li>
+    <li><b>Paste the install link</b> from the top of this page.</li>
+    <li>Press <b>Install untrusted plugin</b>. Voyage Tracker appears in the Windy menu.</li>
+  </ol>
+  <span class="why">Why “untrusted”: Voyage Tracker is not in Windy's public plugin gallery, it is installed by a link. Windy shows this warning for every plugin installed by a link.</span>
+  <p class="small">Every step with pictures is in the install guide (PDF) at the top of this page.</p>
+
+  <h2>Source code</h2>
+  <p>Voyage Tracker is open source: <a href="https://github.com/moskva1988/windy-plugin-voyage-tracker">source code on GitHub</a>, <a href="https://github.com/moskva1988/windy-plugin-voyage-tracker/blob/main/LICENSE">MIT license</a>.</p>
+
+  <div class="note">
+    <p>Voyage Tracker is independent: it is not affiliated with or endorsed by Windy.com.</p>
+    <p><b>Not for navigation</b> — always use official charts and publications.</p>
+    <p>Forecast data © Windy.com and the model providers.</p>
+  </div>
+
+  <footer><a href="../../support/?app=voyage-tracker">Support the author</a><a href="../">Programs for seafarers</a><a href="../../">All programs</a></footer>
+</main>
+<script>
+  // The Copy button copies the link written in the UPDATE HERE block, exactly as it is there.
+  (function () {
+    var link = document.getElementById("install-link");
+    var copy = document.getElementById("copy");
+    if (!navigator.clipboard) return;            // no clipboard: the link stays selectable by hand
+    copy.hidden = false;
+    copy.onclick = function () {
+      navigator.clipboard.writeText(link.textContent.trim()).then(function () {
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy the install link"; }, 2000);
+      });
+    };
+  })();
+</script>
+</body>
+</html>
