@@ -35,7 +35,7 @@
   </div>
   <p class="soft" style="text-align:center">To update, download the new file and put it in place of the old one.
     Your data stays as it is.</p>
-  <div class="links"><a id="channel" href="../">News in Telegram</a><a id="page" href="../">About the program</a></div>
+  <div class="links"><a id="channel" href="../" data-goatcounter-click="telegram-from-updates" data-goatcounter-title="Telegram channel, from the Updates page">News in Telegram</a><a id="page" href="../">About the program</a></div>
 </main>
 <script>
 // ---- The programs: where each is given out and where its news are. Run tools/publish_support.sh after a change ----
@@ -93,5 +93,17 @@ if (!app) {
     });
 }
 </script>
+<script>
+  // What the visit counter records as this page: its address with only app (a program of the list)
+  // and v (a plain version number), as this page has checked them above; nothing else of the address.
+  window.goatcounter = { path: function () {
+    var q = [];
+    if (typeof app !== "undefined" && app) q.push("app=" + encodeURIComponent(key));
+    if (typeof mine !== "undefined" && mine) q.push("v=" + encodeURIComponent(mine));
+    return location.pathname + (q.length ? "?" + q.join("&") : "");
+  } };
+</script>
+<!-- Visit counter (GoatCounter). Loaded last and async: the page never waits for it and works without it. -->
+<script data-goatcounter="https://moskva1988.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -46,16 +46,19 @@
 //   alts    — a second, smaller link under the button (with altText), also one for each list
 //   address — a wallet address in the TON network: the button copies it (that works with every wallet);
 //             a small link below tries to open a wallet app, which not every phone has
+//   id      — a short name: the visit counter records a press of its button as support-way-<id>
 const WAYS = [
-  { title: "Bank card or SBP", note: "A card of any country, or SBP. The payment page opens in the browser.",
+  { id: "card", title: "Bank card or SBP", note: "A card of any country, or SBP. The payment page opens in the browser.",
     urls: { apps: "https://web.tribute.tg/d/UN4", seafarers: "https://web.tribute.tg/d/UN7" },
     alts: { apps: "https://t.me/tribute/app?startapp=dUN4", seafarers: "https://t.me/tribute/app?startapp=dUN7" }, altText: "or pay inside Telegram" },
   // Stars go to the pinned post of the channel of the person's list: fill in both links (t.me/<channel>/<post>)
-  { title: "Telegram Stars", note: "Opens the channel in Telegram: tap the star under the pinned post.",
+  { id: "stars", title: "Telegram Stars", note: "Opens the channel in Telegram: tap the star under the pinned post.",
     urls: { apps: "https://t.me/handyfreeapps/4", seafarers: "https://t.me/FreeAppsSeafarers/4" } },
-  { title: "Wallet",    note: "Send Gram or USDT in the TON network to this address, from any wallet.", address: "UQAuhP3cdheYicjW3ZX2KDj_34evsdtspHmOKvJangmu-b6Q" },
-  { title: "MarTrust",  note: "For seafarers with a MarTrust Account: a free Crew-to-Crew transfer.", url: "https://martrust.me/4cbbt6vfyc" },
+  { id: "wallet", title: "Wallet",    note: "Send Gram or USDT in the TON network to this address, from any wallet.", address: "UQAuhP3cdheYicjW3ZX2KDj_34evsdtspHmOKvJangmu-b6Q" },
+  { id: "martrust", title: "MarTrust",  note: "For seafarers with a MarTrust Account: a free Crew-to-Crew transfer.", url: "https://martrust.me/4cbbt6vfyc" },
 ];
+// A press of a way's button or link is recorded by the visit counter as support-way-<id>[-<what>].
+const counted = (el, name, title) => { el.dataset.goatcounterClick = name; el.dataset.goatcounterTitle = title; };
 // ---- The programs that send people here: page.../support/?app=<key> ----
 // Each program belongs to one of the two lists; a list page sends people here as ?group=<list>.
 const APPS = {
@@ -98,23 +101,37 @@ for (const w of shown) {
     const b = document.createElement("button"); b.type = "button"; b.className = "open";
     b.textContent = "Copy the address";
     b.onclick = () => navigator.clipboard.writeText(address).then(() => { b.textContent = "Copied"; });
+    counted(b, "support-way-" + w.id, "Support: " + w.title + ", Copy the address");
     card.appendChild(b);
     const a = document.createElement("a"); a.className = "other";
     a.href = "ton://transfer/" + encodeURIComponent(address);
     a.textContent = "or open it in a wallet app";
+    counted(a, "support-way-" + w.id + "-app", "Support: " + w.title + ", open in a wallet app");
     card.appendChild(a);
   } else {
     const a = document.createElement("a"); a.className = "open";
     a.href = link(w); a.rel = "noopener"; a.textContent = "Open";
+    counted(a, "support-way-" + w.id, "Support: " + w.title);
     card.appendChild(a);
     if (second(w)) {
       const o = document.createElement("a"); o.className = "other";
       o.href = second(w); o.rel = "noopener"; o.textContent = w.altText || "another way";
+      counted(o, "support-way-" + w.id + "-telegram", "Support: " + w.title + ", " + (w.altText || "another way"));
       card.appendChild(o);
     }
   }
   box.appendChild(card);
 }
 </script>
+<script>
+  // What the visit counter records as this page: its address with only app (a program of the list),
+  // as this page has checked it above; nothing else of the address.
+  window.goatcounter = { path: function () {
+    var ok = typeof known !== "undefined" && known;
+    return location.pathname + (ok ? "?app=" + encodeURIComponent(key) : "");
+  } };
+</script>
+<!-- Visit counter (GoatCounter). Loaded last and async: the page never waits for it and works without it. -->
+<script data-goatcounter="https://moskva1988.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
