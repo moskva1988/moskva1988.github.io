@@ -20,6 +20,10 @@
   .app img { width:48px; height:48px; flex:none; }
   .app b { display:block; font-size:17px; }
   .app span { color:var(--soft); font-size:14px; }
+  .app.listed { flex-direction:column; align-items:stretch; gap:8px; }
+  .app-link { display:flex; gap:14px; align-items:center; color:inherit; text-decoration:none; }
+  .app .ver { margin:0 0 0 62px; color:var(--soft); font-size:13px; }
+  .ver strong { color:var(--text); font-weight:600; }
   .empty { color:var(--soft); background:var(--card); border:1px dashed var(--line); border-radius:14px; padding:18px 16px; }
   .crumbs { font-size:14px; color:var(--soft); margin:0 0 10px; }
   .crumbs a { display:inline-block; padding:6px 0; }
@@ -33,12 +37,27 @@
   <nav class="crumbs" aria-label="You are here"><a href="../">Free programs</a><span class="sep">›</span><span aria-current="page">For everyone</span></nav>
   <h1>For everyone</h1>
   <p class="lead">Everyday tools for a Windows computer. Free for private persons, nothing to install.</p>
-  <a class="app" href="../tuchka-app/">
-    <img src="../tuchka.png" alt="">
-    <div><b>Tuchka</b><span>Keeps your passwords and types them into the browser in one click.</span></div>
-  </a>
+  <div class="app listed">
+    <a class="app-link" href="../tuchka-app/">
+      <img src="../tuchka.png" alt="">
+      <div><b>Tuchka</b><span>Keeps your passwords and types them into the browser in one click.</span></div>
+    </a>
+    <!-- The number written here is shown when the latest release cannot be looked up; change it after each Tuchka release. -->
+    <p class="ver">Latest version <strong id="tuchka-version">0.8.2</strong> · <a href="https://github.com/moskva1988/tuchka-app/releases" data-goatcounter-click="tuchka-all-releases-from-apps" data-goatcounter-title="Tuchka: All releases, from the For everyone page">All releases</a></p>
+  </div>
   <footer><a href="https://t.me/handyfreeapps" data-goatcounter-click="telegram-from-apps" data-goatcounter-title="Telegram channel, from the For everyone page">Telegram channel</a><a href="../support/?group=apps" data-goatcounter-click="support-author-from-apps" data-goatcounter-title="Support the author, from the For everyone page">Support the author</a><a href="../seafarers/">Programs for seafarers</a><a href="../license/">License</a></footer>
 </main>
+<script>
+  // The latest Tuchka version, looked up when the page opens. Only a plain version number replaces
+  // the written one; on any failure the written number stays.
+  fetch("https://api.github.com/repos/moskva1988/tuchka-app/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (d) {
+      var latest = String(d.tag_name || "").replace(/^v/, "");
+      if (/^\d+(\.\d+){1,3}$/.test(latest)) document.getElementById("tuchka-version").textContent = latest;
+    })
+    .catch(function () {});
+</script>
 <!-- Visit counter (GoatCounter). Loaded last and async: the page never waits for it and works without it. -->
 <script data-goatcounter="https://moskva1988.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
