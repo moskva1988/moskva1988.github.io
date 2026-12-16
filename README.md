@@ -15,6 +15,7 @@ New version of Voyage Tracker (`seafarers/voyage-tracker/`):
 New version of Tuchka: the latest version on the list `apps/index.html` ("For everyone") is looked up from
 the releases of `moskva1988/tuchka-app` when the page opens, so it refreshes by itself. The number written
 in the Tuchka card is shown when that lookup fails: change it after each Tuchka release and publish the pages.
+The same written number is beside the download button on Tuchka's own page, `site/index.html`: change it there too.
 
 The download numbers: the Releases page of `moskva1988/moskva1988.github.io`, or
 `gh api repos/moskva1988/moskva1988.github.io/releases --jq '.[] | .tag_name as $t | .assets[] | "\($t) \(.name) \(.download_count)"'`.
