@@ -19,7 +19,7 @@ The same written number is beside the download button on Tuchka's own page, `sit
 
 New version of Free Image Manager (`apps/free-image-manager/`):
 1. Make a release `v<version>` in `moskva1988/free-image-manager` with the two programs as its files,
-   `FreeImageManager.exe` and `Free-Image-Manager-macOS.zip` (same file names).
+   `FreeImageManager.exe` and `Free-Image-Manager-macOS.dmg` (same file names).
    The programs are not kept beside the page: every download goes through the release, so GitHub counts it.
 2. In `apps/free-image-manager/index.html` find the block "UPDATE HERE" (in the card at the top of the page).
 3. Change the version number and the version in the two download addresses there;
