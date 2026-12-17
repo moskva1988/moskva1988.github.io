@@ -17,5 +17,18 @@ the releases of `moskva1988/tuchka-app` when the page opens, so it refreshes by 
 in the Tuchka card is shown when that lookup fails: change it after each Tuchka release and publish the pages.
 The same written number is beside the download button on Tuchka's own page, `site/index.html`: change it there too.
 
+New version of Free Image Manager (`apps/free-image-manager/`):
+1. Make a release `v<version>` in `moskva1988/free-image-manager` with the two programs as its files,
+   `FreeImageManager.exe` and `Free-Image-Manager-macOS.zip` (same file names).
+   The programs are not kept beside the page: every download goes through the release, so GitHub counts it.
+2. In `apps/free-image-manager/index.html` find the block "UPDATE HERE" (in the card at the top of the page).
+3. Change the version number and the version in the two download addresses there;
+   nothing else on the page needs to change.
+4. On the list `apps/index.html` change the number in the block "UPDATE HERE" (the Free Image Manager card)
+   to the same version.
+5. Publish the pages as usual.
+The three pictures `photos.png`, `excel.png`, `word.png` (and their larger `*-full.png`, opened by a click)
+can be replaced by files of the same names; if a picture's size changes, change its width and height in the page.
+
 The download numbers: the Releases page of `moskva1988/moskva1988.github.io`, or
 `gh api repos/moskva1988/moskva1988.github.io/releases --jq '.[] | .tag_name as $t | .assets[] | "\($t) \(.name) \(.download_count)"'`.
